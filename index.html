@@ -105,51 +105,12 @@
     );
   }
 
-  /* ---------- Language switch ---------- */
-
-  .lang {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    display: flex;
-    gap: 2px;
-    padding: 3px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    -webkit-backdrop-filter: blur(8px);
-            backdrop-filter: blur(8px);
-  }
-
-  .lang button {
-    font: 700 0.75rem/1 var(--body);
-    letter-spacing: 0.08em;
-    color: #fff;
-    background: transparent;
-    border: 0;
-    border-radius: 999px;
-    min-width: 40px;
-    min-height: 32px;
-    padding: 0 10px;
-    cursor: pointer;
-  }
-
-  .lang button[aria-pressed="true"] {
-    background: #fff;
-    color: var(--sea-deep);
-  }
-
-  .lang button:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 2px;
-  }
-
   /* ---------- Name in the sky ---------- */
 
   .hero {
     position: relative;
     min-height: var(--card-top);
-    padding: 70px 20px 0;
+    padding: 58px 20px 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -399,7 +360,6 @@
       -webkit-mask-image: none;
               mask-image: none;
     }
-    .lang { top: 8px; }
     .hero { padding-top: 8px; }
     .eyebrow { font-size: 1rem; }
     h1 { font-size: 2.2rem; }
@@ -415,17 +375,13 @@
 <div class="backdrop" aria-hidden="true"><div class="photo"></div></div>
 
 <header class="hero">
-  <div class="lang" role="group" aria-label="Taal / Language">
-    <button type="button" id="lang-nl" data-lang="nl" aria-pressed="true">NL</button>
-    <button type="button" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
-  </div>
-  <p class="eyebrow" data-i18n="eyebrow">In liefdevolle herinnering aan</p>
+  <p class="eyebrow">In liefdevolle herinnering aan</p>
   <h1>Nelleke Smetsers</h1>
 </header>
 
 <main class="card">
   <section id="form-view">
-    <h2 data-i18n="cardTitle">Uw adres</h2>
+    <h2>Uw adres</h2>
 
     <!-- The data-netlify attributes let Netlify collect the entries without any server code. -->
     <form id="address-form" name="adressen" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
@@ -437,55 +393,55 @@
       </p>
 
       <div class="field">
-        <label for="field-naam" data-i18n="name">Naam</label>
-        <p class="hint" id="hint-naam" data-i18n="nameHint">Zoals het op de envelop mag staan</p>
+        <label for="field-naam">Naam</label>
+        <p class="hint" id="hint-naam">Zoals het op de envelop mag staan</p>
         <input type="text" id="field-naam" name="naam" autocomplete="name" autocapitalize="words" required aria-describedby="hint-naam">
-        <p class="error" data-i18n="required">Vul dit veld in.</p>
+        <p class="error">Vul dit veld in.</p>
       </div>
 
       <div class="field">
-        <label for="field-adres" data-i18n="street">Straat en huisnummer</label>
+        <label for="field-adres">Straat en huisnummer</label>
         <input type="text" id="field-adres" name="adres" autocomplete="address-line1" autocapitalize="words" required>
-        <p class="error" data-i18n="required">Vul dit veld in.</p>
+        <p class="error">Vul dit veld in.</p>
       </div>
 
       <div class="row">
         <div class="field">
-          <label for="field-postcode" data-i18n="postcode">Postcode</label>
+          <label for="field-postcode">Postcode</label>
           <input type="text" id="field-postcode" name="postcode" autocomplete="postal-code" autocapitalize="characters" required>
-          <p class="error" data-i18n="required">Vul dit veld in.</p>
+          <p class="error">Vul dit veld in.</p>
         </div>
         <div class="field">
-          <label for="field-woonplaats" data-i18n="city">Woonplaats</label>
+          <label for="field-woonplaats">Woonplaats</label>
           <input type="text" id="field-woonplaats" name="woonplaats" autocomplete="address-level2" autocapitalize="words" required>
-          <p class="error" data-i18n="required">Vul dit veld in.</p>
+          <p class="error">Vul dit veld in.</p>
         </div>
       </div>
 
       <div class="field">
-        <label for="field-land" data-i18n="country">Land</label>
+        <label for="field-land">Land</label>
         <input type="text" id="field-land" name="land" autocomplete="country-name" autocapitalize="words" value="Nederland" required>
-        <p class="error" data-i18n="required">Vul dit veld in.</p>
+        <p class="error">Vul dit veld in.</p>
       </div>
 
 
-      <p class="form-error" id="form-error" role="alert" hidden data-i18n="error">Het versturen is niet gelukt. Controleer uw verbinding en probeer het opnieuw.</p>
+      <p class="form-error" id="form-error" role="alert" hidden>Het versturen is niet gelukt. Controleer uw verbinding en probeer het opnieuw.</p>
 
-      <button type="submit" class="send" id="send-button" data-i18n="submit">Adres versturen</button>
-      <p class="privacy" data-i18n="privacy">Uw adres wordt alleen door de familie gebruikt en met niemand gedeeld.</p>
+      <button type="submit" class="send" id="send-button">Adres versturen</button>
+      <p class="privacy">Uw adres wordt alleen door de familie gebruikt en met niemand gedeeld.</p>
     </form>
   </section>
 
   <section id="thanks-view" class="thanks" hidden aria-live="polite">
-    <h2 id="thanks-title" tabindex="-1" data-i18n="thanksTitle">Dank u wel</h2>
-    <p data-i18n="thanksBody">Uw adres is bij ons aangekomen.</p>
-    <p class="note" id="preview-note" hidden data-i18n="previewNote">Voorbeeld: dit adres is nog niet opgeslagen.</p>
-    <button type="button" class="linklike" id="again-button" data-i18n="again">Nog een adres doorgeven</button>
+    <h2 id="thanks-title" tabindex="-1">Dank u wel</h2>
+    <p>Uw adres is bij ons aangekomen.</p>
+    <p class="note" id="preview-note" hidden>Voorbeeld: dit adres is nog niet opgeslagen.</p>
+    <button type="button" class="linklike" id="again-button">Nog een adres doorgeven</button>
   </section>
 
   <p class="signature">
-    <span data-i18n="signoff">Met liefde,</span>
-    <strong data-i18n="family">Henk, Stef, Fleur en Caitlin</strong>
+    <span>Met liefde,</span>
+    <strong>Henk, Stef, Fleur en Caitlin</strong>
   </p>
 </main>
 
@@ -498,52 +454,9 @@
   const CONFIG = { sheetUrl: "https://script.google.com/macros/s/AKfycbxg0nvH7RSlCSyZrIX9pJ9PqsGN3K-PcrbSpvgfpinSoOqCfkjo6pd9OC5cdPUDcSwrSg/exec" };
 
   const TEXT = {
-    nl: {
-      eyebrow: "In liefdevolle herinnering aan",
-      cardTitle: "Uw adres",
-      name: "Naam",
-      nameHint: "Zoals het op de envelop mag staan",
-      street: "Straat en huisnummer",
-      postcode: "Postcode",
-      city: "Woonplaats",
-      country: "Land",
-      submit: "Adres versturen",
-      sending: "Bezig met versturen…",
-      privacy: "Uw adres wordt alleen door de familie gebruikt en met niemand gedeeld.",
-      required: "Vul dit veld in.",
-      error: "Het versturen is niet gelukt. Controleer uw verbinding en probeer het opnieuw.",
-      thanksTitle: "Dank u wel",
-      thanksBody: "Uw adres is bij ons aangekomen.",
-      previewNote: "Voorbeeld: dit adres is nog niet opgeslagen.",
-      again: "Nog een adres doorgeven",
-      signoff: "Met liefde,",
-      family: "Henk, Stef, Fleur en Caitlin",
-      defaultCountry: "Nederland",
-      description: "Laat uw adres achter voor de kaart van de familie."
-    },
-    en: {
-      eyebrow: "In loving memory of",
-      cardTitle: "Your address",
-      name: "Name",
-      nameHint: "As it should appear on the envelope",
-      street: "Street and house number",
-      postcode: "Postcode",
-      city: "Town or city",
-      country: "Country",
-      submit: "Send address",
-      sending: "Sending…",
-      privacy: "Your address is used only by the family and shared with no one.",
-      required: "Please fill in this field.",
-      error: "Sending did not work. Check your connection and try again.",
-      thanksTitle: "Thank you",
-      thanksBody: "Your address has reached us.",
-      previewNote: "Preview: this address has not been saved yet.",
-      again: "Send another address",
-      signoff: "With love,",
-      family: "Henk, Stef, Fleur and Caitlin",
-      defaultCountry: "Netherlands",
-      description: "Leave your address for the family's card."
-    }
+    submit: "Adres versturen",
+    sending: "Bezig met versturen…",
+    defaultCountry: "Nederland"
   };
 
   const form = document.getElementById("address-form");
@@ -555,30 +468,7 @@
   const isLocalPreview = !CONFIG.sheetUrl &&
     (location.protocol === "file:" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname));
 
-  let lang = "nl";
   let sending = false;
-
-  function setLanguage(next) {
-    const previousDefault = TEXT[lang].defaultCountry;
-    lang = next;
-    const t = TEXT[lang];
-    document.documentElement.lang = lang;
-    document.querySelectorAll("[data-i18n]").forEach(function (el) {
-      el.textContent = t[el.dataset.i18n];
-    });
-    document.querySelectorAll(".lang button").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
-    });
-    document.getElementById("field-taal").value = lang;
-    if (countryField.value.trim() === "" || countryField.value.trim() === previousDefault) {
-      countryField.value = t.defaultCountry;
-    }
-    if (sending) sendButton.textContent = t.sending;
-  }
-
-  document.querySelectorAll(".lang button").forEach(function (b) {
-    b.addEventListener("click", function () { setLanguage(b.dataset.lang); });
-  });
 
   function validate() {
     let firstInvalid = null;
@@ -651,7 +541,7 @@
 
     sending = true;
     sendButton.disabled = true;
-    sendButton.textContent = TEXT[lang].sending;
+    sendButton.textContent = TEXT.sending;
     try {
       await deliver(entry);
       showThanks(false);
@@ -660,13 +550,13 @@
     } finally {
       sending = false;
       sendButton.disabled = false;
-      sendButton.textContent = TEXT[lang].submit;
+      sendButton.textContent = TEXT.submit;
     }
   });
 
   document.getElementById("again-button").addEventListener("click", function () {
     form.reset();
-    countryField.value = TEXT[lang].defaultCountry;
+    countryField.value = TEXT.defaultCountry;
     thanksView.hidden = true;
     formView.hidden = false;
     document.getElementById("field-naam").focus();
